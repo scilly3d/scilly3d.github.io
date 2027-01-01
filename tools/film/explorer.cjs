@@ -41,7 +41,7 @@ exports.open = async ({ program = 'explore', size: [width, height], density = 1,
       if (!seconds) return;
       await resize({ width: 96, height: 54 }); await page.evaluate((n) => window.__film.wash(n), Math.round(seconds * fps)); await resize(full);
     },
-    async draw(file) { await page.evaluate(() => window.__film.draw()); await page.screenshot({ path: file, timeout: 300000 }); },
+    async draw(file) { await page.evaluate(() => window.__film.draw()); await page.screenshot({ path: file, timeout: 1800000 }); },
     close: () => browser.close(),
   };
 };

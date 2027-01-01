@@ -17,7 +17,10 @@
 </head>
 <body>
 <header class="sky">
-  <img src="img/sky.jpg" srcset="img/sky-small.jpg 960w, img/sky.jpg 1920w" sizes="(max-width: 760px) 200vw, 100vw" alt="The Isles of Scilly from the air, drawn by Explore Scilly" fetchpriority="high">
+  <picture>
+    <source media="(max-aspect-ratio: 1/1)" srcset="img/sky-phone-720.jpg 720w, img/sky-phone-1440.jpg 1440w" sizes="max(100vw, 50vh)">
+    <img src="img/sky-1920.jpg" srcset="img/sky-1920.jpg 1920w, img/sky-3840.jpg 3840w" sizes="max(100vw, 164vh)" alt="The Isles of Scilly from the air, drawn by Explore Scilly" fetchpriority="high">
+  </picture>
   <div class="title">
     <h1>Scilly 3D</h1>
     <p>The Isles of Scilly, built in 3D from maps, surveys and photographs. Fly round them, or race a pilot gig between them, in your browser.</p>
@@ -34,7 +37,7 @@
       </div>
     </a>
     <a class="app" href="/row/">
-      <img src="img/row.jpg" width="1280" height="800" alt="Gigs racing towards St Mary’s, with a launch following">
+      <img src="img/row-1280.jpg" srcset="img/row-800.jpg 800w, img/row-1280.jpg 1280w, img/row-2560.jpg 2560w" sizes="(max-width: 760px) 92vw, 600px" width="1280" height="800" alt="Gigs racing towards St Mary’s, with a launch following">
       <div class="say">
         <h2>Scilly Gigs</h2>
         <p>Race six-oared pilot gigs over five real courses. You give the power and the cox steers. Made for a Concept2 rower with a PM5, in Chrome. It also works from the keyboard or the screen.</p>
@@ -51,11 +54,11 @@
     </div>
   </section>
   <section class="views" aria-label="Pictures from Explore Scilly">
-    <figure><img src="img/tresco.jpg" width="1280" height="800" loading="lazy" alt=""><figcaption>Tresco and Bryher at high water</figcaption></figure>
-    <figure><img src="img/town.jpg" width="1280" height="800" loading="lazy" alt=""><figcaption>Hugh Town, St Mary’s</figcaption></figure>
-    <figure><img src="img/martins.jpg" width="1280" height="800" loading="lazy" alt=""><figcaption>The south shore of St Martin’s</figcaption></figure>
-    <figure><img src="img/round.jpg" width="1280" height="800" loading="lazy" alt=""><figcaption>Round Island lighthouse</figcaption></figure>
-    <figure><img src="img/agnes.jpg" width="1280" height="800" loading="lazy" alt=""><figcaption>St Agnes and Gugh</figcaption></figure>
+    <figure><img src="img/tresco-1280.jpg" srcset="img/tresco-800.jpg 800w, img/tresco-1280.jpg 1280w, img/tresco-2560.jpg 2560w" sizes="(max-width: 760px) 92vw, 600px" width="1280" height="800" loading="lazy" alt=""><figcaption>Tresco and Bryher at high water</figcaption></figure>
+    <figure><img src="img/town-1280.jpg" srcset="img/town-800.jpg 800w, img/town-1280.jpg 1280w, img/town-2560.jpg 2560w" sizes="(max-width: 760px) 92vw, 600px" width="1280" height="800" loading="lazy" alt=""><figcaption>Hugh Town, St Mary’s</figcaption></figure>
+    <figure><img src="img/martins-1280.jpg" srcset="img/martins-800.jpg 800w, img/martins-1280.jpg 1280w, img/martins-2560.jpg 2560w" sizes="(max-width: 760px) 92vw, 400px" width="1280" height="800" loading="lazy" alt=""><figcaption>The south shore of St Martin’s</figcaption></figure>
+    <figure><img src="img/round-1280.jpg" srcset="img/round-800.jpg 800w, img/round-1280.jpg 1280w, img/round-2560.jpg 2560w" sizes="(max-width: 760px) 92vw, 400px" width="1280" height="800" loading="lazy" alt=""><figcaption>Round Island lighthouse</figcaption></figure>
+    <figure><img src="img/agnes-1280.jpg" srcset="img/agnes-800.jpg 800w, img/agnes-1280.jpg 1280w, img/agnes-2560.jpg 2560w" sizes="(max-width: 760px) 92vw, 400px" width="1280" height="800" loading="lazy" alt=""><figcaption>St Agnes and Gugh</figcaption></figure>
   </section>
 </main>
 <footer><div class="in">

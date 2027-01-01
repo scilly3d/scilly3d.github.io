@@ -32,7 +32,7 @@ jobs:
   picture:
     if: inputs.pictures != '[]'
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     strategy: { fail-fast: false, max-parallel: 3, matrix: { picture: "${{ fromJSON(inputs.pictures) }}" } }
     env: { PICTURE: "${{ matrix.picture }}" }
     steps:
@@ -74,4 +74,4 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git checkout -B drawn; git add film img; git commit -m 'The film and the pictures, newly drawn'; git push --force origin drawn
+          git checkout -B drawn; git add img; if ls film/*.mp4 2>/dev/null; then git add film; fi; git commit -m 'The film and the pictures, newly drawn'; git push --force origin drawn
