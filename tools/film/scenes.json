@@ -1,0 +1,27 @@
+{
+  "about": "What the film and the pictures show, as plain data. Places are [x, y, z] in metres: x east and z south of the islands' common origin, y up from mean sea level. Nothing here depends on the program that draws it. See README.md.",
+  "weather": { "sea": "calm", "tide": "high", "date": "2026-06-18", "time": "15:30" },
+  "film": { "fps": 30, "fade": 1, "order": ["scilly", "tresco", "harbour", "martins", "agnes", "marys"] },
+  "formats": {
+    "computer": { "size": [1920, 1080], "back": 1, "quality": 26 },
+    "phone": { "size": [720, 1200], "back": 1.5, "quality": 28 }
+  },
+  "scenes": {
+    "scilly": { "seconds": 9, "detail": 6, "camera": { "move": "turn", "round": [-500, 0, -1900], "bearing": [158, 210], "away": [7000, 6300], "height": [5900, 5200] } },
+    "tresco": { "seconds": 8, "detail": 5, "camera": { "move": "turn", "round": [-1350, 0, -5150], "bearing": [128, 166], "away": [2500, 2150], "height": [560, 470] } },
+    "harbour": { "seconds": 7, "detail": 2, "camera": { "move": "glide", "eye": [[620, 85, -1290], [430, 60, -1090]], "look": [[330, 0, -640], [250, 0, -600]] } },
+    "martins": { "seconds": 8, "detail": 5, "camera": { "move": "glide", "eye": [[1500, 260, -4550], [2500, 230, -4350]], "look": [[2500, 0, -5750], [3250, 0, -5500]] } },
+    "agnes": { "seconds": 8, "detail": 5, "camera": { "move": "turn", "round": [-1750, 0, 1750], "bearing": [242, 202], "away": [1900, 1700], "height": [430, 380] } },
+    "marys": { "seconds": 8, "detail": 5, "camera": { "move": "turn", "round": [350, 0, -900], "bearing": [118, 158], "away": [1750, 1500], "height": [470, 400] } }
+  },
+  "pictures": {
+    "sky": { "size": [3840, 2160], "detail": 6, "like": "scilly" },
+    "explore": { "size": [2560, 1600], "detail": 2, "weather": { "sea": "light" }, "eye": [60, 60, -960], "look": [420, 0, -600] },
+    "row": { "size": [2560, 1600], "program": "row", "options": "race=nut-rock&seed=1&auto&watts=200&sea=light&tide=high&cam=3&others=5", "after": 42 },
+    "tresco": { "size": [2560, 1600], "detail": 5, "weather": { "sea": "light" }, "eye": [-2700, 420, -3500], "look": [-1250, 0, -5300] },
+    "town": { "size": [2560, 1600], "detail": 2, "weather": { "sea": "light" }, "eye": [520, 70, -1120], "look": [330, 0, -640] },
+    "martins": { "size": [2560, 1600], "detail": 5, "weather": { "sea": "light" }, "eye": [1500, 260, -4700], "look": [2700, 0, -5650] },
+    "round": { "size": [2560, 1600], "detail": 2, "weather": { "sea": "light" }, "eye": [330, 60, -7990], "look": [183, 30, -7710] },
+    "agnes": { "size": [2560, 1600], "detail": 5, "weather": { "sea": "light" }, "eye": [-900, 300, 2700], "look": [-1800, 0, 1650] }
+  }
+}

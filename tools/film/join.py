@@ -1,15 +1,25 @@
-# python3 join.py DIR FPS_IN FPS_OUT W H FADE OUT crf scene... : fades each scene into the next and the last into the first, so the film loops without a join
-import sys,glob,subprocess
-d,fi,fo,W,H,f,out,crf,*S=sys.argv[1:];fi=float(fi);f=float(f);cmd=['ffmpeg','-y','-loglevel','error'];fl=[];L=[]
-for s in S: L.append(len(glob.glob(f'{d}/{s}/*.png'))/fi)
-for s in S+[S[0]]: cmd+=['-framerate',str(fi),'-i',f'{d}/{s}/%04d.png']
-smooth=f'minterpolate=fps={fo}:mi_mode=mci:mc_mode=aobmc:vsbmc=1,' if fi<float(fo) else ''
-tr=L+[f*1.0+0.0]
-for i in range(len(S)+1): fl.append(f'[{i}]scale={W}:{H}:flags=lanczos,{smooth}fps={fo},format=yuv420p,settb=AVTB,setpts=PTS-STARTPTS'+(f',trim=0:{f+0.2}' if i==len(S) else '')+f'[v{i}]')
-# the real length after interpolation can be a little short, so joins are measured a hair early
-t=0;last='v0'
-for i in range(1,len(S)+1):
-    t+=tr[i-1]-f-(0.25 if smooth else 0); n=f'x{i}'; fl.append(f'[{last}][v{i}]xfade=transition=fade:duration={f}:offset={t:.3f}[{n}]'); last=n
-fl.append(f'[{last}]trim=start={f}:end={t+f:.3f},setpts=PTS-STARTPTS[o]')
-cmd+=['-filter_complex',';'.join(fl),'-map','[o]','-an','-c:v','libx264','-preset','slow','-crf',crf,'-pix_fmt','yuv420p','-movflags','+faststart',out]
-subprocess.run(cmd,check=True);print(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration,size','-of','csv=p=0',out]).decode())
+# python3 join.py FRAMES FORMAT OUT.mp4: fades the scenes of scenes.json into each other, and the last into the first, so that the film loops without a join. Needs ffmpeg.
+import json, os, subprocess, sys
+
+frames, name, out = sys.argv[1:4]
+plan = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'scenes.json')))
+film, kind = plan['film'], plan['formats'][name]
+fps, fade, order = film['fps'], film['fade'], film['order']
+cmd, steps = ['ffmpeg', '-y', '-loglevel', 'error'], []
+for i, scene in enumerate(order + order[:1]):
+    file = f'{frames}/{name}/{scene}'; want = round(plan['scenes'][scene]['seconds'] * fps)
+    if os.path.exists(file + '.mkv'): cmd += ['-i', file + '.mkv'] # where the frames were put into one file, as .github/workflows/film.yml does
+    else:
+        have = len([f for f in os.listdir(file) if f.endswith('.png')])
+        if have != want: sys.exit(f'{scene} has {have} frames of {want}')
+        cmd += ['-framerate', str(fps), '-i', f'{file}/%04d.png']
+    # the first scene comes again at the end, for its first moments only: the film is cut where its fade-in there is over
+    steps.append(f'[{i}]format=yuv420p,settb=AVTB,setpts=PTS-STARTPTS' + (f',trim=0:{fade + 0.2}' if i == len(order) else '') + f'[v{i}]')
+time, last = 0, 'v0'
+for i, scene in enumerate(order, 1):
+    time += plan['scenes'][scene]['seconds'] - fade
+    steps.append(f'[{last}][v{i}]xfade=transition=fade:duration={fade}:offset={time:.3f}[x{i}]'); last = f'x{i}'
+steps.append(f'[{last}]trim=start={fade}:end={time + fade:.3f},setpts=PTS-STARTPTS[o]')
+cmd += ['-filter_complex', ';'.join(steps), '-map', '[o]', '-an', '-c:v', 'libx264', '-preset', 'veryslow', '-crf', str(kind['quality']), '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out]
+subprocess.run(cmd, check=True)
+print(out, subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration,size', '-of', 'csv=p=0', out], text=True).strip())
