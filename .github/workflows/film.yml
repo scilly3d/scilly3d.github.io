@@ -75,4 +75,6 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git checkout -B drawn; git add img; if ls film/*.mp4 2>/dev/null; then git add film; fi; git commit -m 'The film and the pictures, newly drawn'; git push --force origin drawn
+          git checkout --orphan drawn; git rm -rq --cached . # nothing else is on that branch: GitHub lets no workflow push a commit that holds workflows
+          git add img; if ls film/*.mp4; then git add film; fi
+          git commit -qm 'The film and the pictures, newly drawn'; git push --force origin drawn

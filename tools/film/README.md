@@ -4,7 +4,13 @@
 
 ## Drawing them again
 
-On GitHub: Actions > **Draw the film** > Run workflow (`.github/workflows/film.yml`). Each scene is drawn on a machine of its own, from the explorer as it is published at that moment. The result goes on the branch `drawn`: look at it there, then merge it to `main`, which publishes it. To draw one scene again, name only that one.
+On GitHub: Actions > **Draw the film** > Run workflow (`.github/workflows/film.yml`). Each scene is drawn on a machine of its own, from the explorer as it is published at that moment. It takes some hours. The result goes on the branch `drawn`, which holds nothing but `film/` and `img/`: look at it there, then bring it to `main`, which publishes it:
+
+```
+git fetch origin drawn && git checkout origin/drawn -- film img && git commit -m "The film, newly drawn" && git push
+```
+
+To draw one scene again, name only that one; the others are taken from the last time, which GitHub keeps for 90 days.
 
 On a computer, with Node, Playwright, ffmpeg and Python:
 
