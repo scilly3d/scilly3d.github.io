@@ -9,7 +9,7 @@ on:
       pictures: { description: 'Pictures to draw, as a list; [] for none', default: '["sky", "sky-phone", "explore", "row", "tresco", "town", "martins", "round", "agnes"]' }
 
 permissions: { contents: write, actions: read }
-concurrency: { group: film }
+concurrency: { group: "film-${{ inputs.scenes == '[]' && 'pictures' || 'scenes' }}" }
 
 jobs:
   scene:

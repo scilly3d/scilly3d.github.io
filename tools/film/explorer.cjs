@@ -22,7 +22,7 @@ exports.open = async ({ program = 'explore', size: [width, height], density = 1,
       to({ eye, look }) { const [x, y, z] = [0, 1, 2].map((i) => eye[i] - look[i]); g.fly.begin([...eye, Math.atan2(x, z), Math.atan2(-y, Math.hypot(x, z))]); },
       async settle() { for (let i = 0; i < 3; i++) { await this.step(1); await settle(); await wait(700); } },
       async draw() { await settle(); g.sea.render = draw; g.frame(); },
-      async wash(n) { g.sea.render = draw; for (let i = 0; i < n; i++) { g.frame(); if (i % 10 === 9) await wait(0); } },
+      async wash(n) { for (let i = 0; i < n; i += 5) { await this.step(4); g.frame(); await wait(0); } }, // one frame in five is enough for the foam, and takes a fifth of the time
     };
     for (let i = 0; i < 300 && g.sea.ready === false; i++) await wait(100);
   }, detail);
