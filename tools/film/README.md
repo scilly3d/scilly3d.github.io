@@ -24,7 +24,7 @@ Places are `[x, y, z]` in metres, as everywhere in the code: x to the east, z to
 - `camera.move: "turn"`: round the place `round`, looking at it. `bearing` is 180 when the camera stands to the south of it, and grows as it goes round by the east. `away` is how far off it is on the level, `height` how high. Each goes evenly from its first value to its second.
 - `camera.move: "glide"`: in a straight line from the first `eye` to the second, looking from the first `look` to the second.
 - `detail`: how many times further off than usual the land keeps each level of its detail.
-- `formats`: the film for computers, and a tall one for phones. `back` takes the camera that many times further off, so that the islands fit. `quality` is x264's `crf`: lower is better and larger.
+- `formats`: the film for computers, and a tall one for phones. `back` takes the camera that many times further off, so that the islands fit; a scene may have its own, as `"back": { "phone": 1.5 }`. `quality` is x264's `crf`: lower is better and larger.
 
 ## Moving it to another tool
 

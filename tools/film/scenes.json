@@ -4,10 +4,10 @@
   "film": { "fps": 30, "fade": 1, "order": ["scilly", "tresco", "harbour", "martins", "agnes", "marys"] },
   "formats": {
     "computer": { "size": [1920, 1080], "back": 1, "quality": 26 },
-    "phone": { "size": [720, 1200], "back": 1.5, "quality": 28 }
+    "phone": { "size": [720, 1200], "back": 1.15, "quality": 28 }
   },
   "scenes": {
-    "scilly": { "seconds": 9, "detail": 6, "camera": { "move": "turn", "round": [-500, 0, -1900], "bearing": [158, 210], "away": [7000, 6300], "height": [5900, 5200] } },
+    "scilly": { "seconds": 9, "detail": 6, "back": { "phone": 1.5 }, "camera": { "move": "turn", "round": [-500, 0, -1900], "bearing": [158, 210], "away": [7000, 6300], "height": [5900, 5200] } },
     "tresco": { "seconds": 8, "detail": 5, "camera": { "move": "turn", "round": [-1350, 0, -5150], "bearing": [128, 166], "away": [2500, 2150], "height": [560, 470] } },
     "harbour": { "seconds": 7, "detail": 2, "camera": { "move": "glide", "eye": [[620, 85, -1290], [430, 60, -1090]], "look": [[330, 0, -640], [250, 0, -600]] } },
     "martins": { "seconds": 8, "detail": 5, "camera": { "move": "glide", "eye": [[1500, 260, -4550], [2500, 230, -4350]], "look": [[2500, 0, -5750], [3250, 0, -5500]] } },
