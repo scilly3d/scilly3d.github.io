@@ -2,7 +2,7 @@
 
 The homepage of Scilly 3D, at <https://scilly3d.github.io>. It links to [Explore Scilly](https://scilly3d.github.io/explore/), [Scilly Gigs](https://scilly3d.github.io/row/) and the [trainer check](https://scilly3d.github.io/machines/).
 
-Plain HTML and CSS with nothing to build. Whatever is on `main` is published.
+Plain HTML and CSS with nothing to build. A push to `main` is published within a minute or two (`.github/workflows/publish.yml`).
 
 | File | What |
 |---|---|
