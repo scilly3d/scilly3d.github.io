@@ -7,17 +7,18 @@ on:
   workflow_dispatch:
     inputs:
       scenes: { description: 'Scenes to draw, as a list, such as ["tresco"]; the others are taken from the last time', default: '["scilly", "tresco", "harbour", "martins", "agnes", "marys"]' }
+      formats: { description: 'For which screens', default: '["computer", "phone"]' }
       pictures: { description: 'Pictures to draw, as a list; [] for none', default: '["sky", "sky-phone", "explore", "row", "tresco", "town", "martins", "round", "agnes"]' }
 
 permissions: { contents: write, actions: read }
-concurrency: { group: "film-${{ inputs.scenes == '[]' && 'pictures' || 'scenes' }}" }
+concurrency: { group: "film ${{ inputs.scenes }} ${{ inputs.formats }} ${{ inputs.pictures }}" }
 
 jobs:
   scene:
     if: inputs.scenes != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 340
-    strategy: { fail-fast: false, max-parallel: 6, matrix: { scene: "${{ fromJSON(inputs.scenes) }}", format: [computer, phone] } }
+    strategy: { fail-fast: false, max-parallel: 6, matrix: { scene: "${{ fromJSON(inputs.scenes) }}", format: "${{ fromJSON(inputs.formats) }}" } }
     env: { SCENE: "${{ matrix.scene }}", FORMAT: "${{ matrix.format }}" }
     steps:
       - uses: actions/checkout@v7
