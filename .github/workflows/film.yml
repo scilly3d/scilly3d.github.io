@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       scenes: { description: 'Scenes to draw, as a list, such as ["tresco"]; the others are taken from the last time', default: '["scilly", "tresco", "harbour", "martins", "agnes", "marys"]' }
-      pictures: { description: 'Pictures to draw, as a list; [] for none', default: '["sky", "explore", "row", "tresco", "town", "martins", "round", "agnes"]' }
+      pictures: { description: 'Pictures to draw, as a list; [] for none', default: '["sky", "sky-phone", "explore", "row", "tresco", "town", "martins", "round", "agnes"]' }
 
 permissions: { contents: write, actions: read }
 concurrency: { group: film }

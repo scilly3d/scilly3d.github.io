@@ -16,6 +16,7 @@
   },
   "pictures": {
     "sky": { "size": [3840, 2160], "detail": 6, "like": "scilly" },
+    "sky-phone": { "size": [1440, 2400], "detail": 6, "like": "scilly", "back": 1.5 },
     "explore": { "size": [2560, 1600], "detail": 2, "weather": { "sea": "light" }, "eye": [60, 60, -960], "look": [420, 0, -600] },
     "row": { "size": [2560, 1600], "program": "row", "options": "race=nut-rock&seed=1&auto&watts=200&sea=light&tide=high&cam=3&others=5", "after": 42 },
     "tresco": { "size": [2560, 1600], "detail": 5, "weather": { "sea": "light" }, "eye": [-2700, 420, -3500], "look": [-1250, 0, -5300] },

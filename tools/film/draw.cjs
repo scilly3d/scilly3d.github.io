@@ -24,7 +24,7 @@ async function scene(name, format, out) {
 async function picture(name, out) {
   const p = plan.pictures[name], like = p.like && plan.scenes[p.like]; fs.mkdirSync(out, { recursive: true });
   const stage = await open({ program: p.program, options: p.options, size: p.size, density: 2, weather: p.program ? {} : { ...plan.weather, ...like?.weather, ...p.weather }, detail: p.detail, from });
-  if (p.after) await stage.step(Math.round(p.after * 30)); else await stage.to(like ? at(like.camera, 0) : p);
+  if (p.after) await stage.step(Math.round(p.after * 30)); else await stage.to(like ? at(like.camera, 0, p.back) : p);
   await stage.settle(); await stage.warm(p.after ? 0 : WARM); await stage.draw(path.join(out, `${name}.png`)); await stage.close(); console.log(name, 'drawn');
 }
 
