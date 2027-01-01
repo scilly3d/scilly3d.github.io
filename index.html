@@ -21,6 +21,8 @@
     <source media="(max-aspect-ratio: 1/1)" srcset="img/sky-phone-720.jpg 720w, img/sky-phone-1440.jpg 1440w" sizes="max(100vw, 50vh)">
     <img src="img/sky-1920.jpg" srcset="img/sky-1920.jpg 1920w, img/sky-3840.jpg 3840w" sizes="max(100vw, 164vh)" alt="The Isles of Scilly from the air, drawn by Explore Scilly" fetchpriority="high">
   </picture>
+  <video data-large="film/scilly.mp4" data-phone="film/scilly-phone.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <button id="still" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
   <div class="title">
     <h1>Scilly 3D</h1>
     <p>The Isles of Scilly, built in 3D from maps, surveys and photographs. Fly round them, or race a pilot gig between them, in your browser.</p>
@@ -66,5 +68,6 @@
   <a href="credits.html">Credits</a>
   <a href="https://github.com/scilly3d">Code on GitHub</a>
 </div></footer>
+<script type="module" src="film.js"></script>
 </body>
 </html>
