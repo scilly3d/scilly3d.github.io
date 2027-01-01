@@ -12,7 +12,7 @@ function show() {
 function run() {
   show();
   if (stopped || !seen) { film.pause(); return; }
-  if (!film.src) film.src = matchMedia('(max-width: 760px)').matches ? film.dataset.small : film.dataset.large;
+  if (!film.src) film.src = matchMedia('(max-aspect-ratio: 1/1)').matches ? film.dataset.phone : film.dataset.large;
   film.play().catch(() => { stopped = true; show(); }); // a browser that won't start it by itself leaves the still, and the button
 }
 film.addEventListener('playing', () => film.classList.add('on'), { once: true });

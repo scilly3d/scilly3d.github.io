@@ -33,8 +33,13 @@ exports.open = async ({ program = 'explore', size: [width, height], density = 1,
     settle: () => page.evaluate(() => window.__film.settle()),
     // Foam is made as the sea is drawn and takes some seconds to gather: let them go by, drawn very small.
     async warm(seconds) {
-      const full = page.viewportSize(); await page.setViewportSize({ width: 96, height: 54 });
-      await page.evaluate((n) => window.__film.wash(n), Math.round(seconds * fps)); await page.setViewportSize(full);
+      const full = page.viewportSize(), resize = async (size) => {
+        await page.setViewportSize(size); // the page hears of it a little later, and its picture is blank until it is drawn again
+        await page.waitForFunction(([w, d]) => window.innerWidth === w && document.querySelector('#view canvas').width === Math.floor(w * d), [size.width, density]);
+        await page.evaluate(() => new Promise((r) => { requestAnimationFrame(() => requestAnimationFrame(r)); }));
+      };
+      if (!seconds) return;
+      await resize({ width: 96, height: 54 }); await page.evaluate((n) => window.__film.wash(n), Math.round(seconds * fps)); await resize(full);
     },
     async draw(file) { await page.evaluate(() => window.__film.draw()); await page.screenshot({ path: file, timeout: 300000 }); },
     close: () => browser.close(),
