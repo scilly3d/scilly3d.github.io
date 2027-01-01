@@ -38,10 +38,6 @@ main, footer .in, .page { max-width: calc(var(--wide) + 2 * var(--edge)); margin
 .go { align-self: start; margin-top: auto; padding: 10px 20px; border-radius: 4px; font-weight: 600; background: var(--orange); color: #fff; transition: background .15s; }
 .app:hover .go { background: #c93f12; }
 
-.check { display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: baseline; justify-content: space-between; margin-top: clamp(20px, 2.6vw, 36px); padding: 22px clamp(20px, 2.4vw, 32px); border: 1px solid rgb(111 208 200 / .3); border-radius: 6px; }
-.check h2 { font-size: 28px; }
-.check p { flex: 1 1 24em; }
-
 .about { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 20px clamp(24px, 5vw, 80px); padding-block: clamp(56px, 9vw, 120px) clamp(40px, 6vw, 80px); }
 .about h2 { font-size: clamp(34px, 4.2vw, 56px); }
 .about .text { max-width: 40em; display: grid; gap: 1em; }
